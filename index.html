@@ -241,6 +241,7 @@
   (() => {
     'use strict';
     const KEY='sru-r25-gpa-tracker-v1';
+    const LEGACY_KEY='sru-r25-gpa-calculator';
     const VISITOR_SESSION_KEY='sru-r25-visitor-counted-v1',VISITOR_VALUE_KEY='sru-r25-visitor-count-v1';
     const DEFAULT_NAME='Mohammed Numaan Ali', DEFAULT_BATCH='R25 • CSE (AI & ML)';
     const curriculum=[
@@ -256,7 +257,60 @@
     const gradePoints={A:10,B:8,C:6,D:4,R:0};
     const defaultState=()=>({name:DEFAULT_NAME,batch:DEFAULT_BATCH,onboarded:false,activeSemester:0,mode:'marks',semesters:curriculum.map((s,i)=>({id:'sem'+(i+1),name:s.name,courses:s.courses.map((c)=>({code:c[0],name:c[1],credits:c[2]}))})),drafts:{},criteria:{},results:{},pastRecords:[]});
     let state=loadState(),toastTimer;
-    function loadState(){try{const raw=localStorage.getItem(KEY);if(!raw)return defaultState();const saved=JSON.parse(raw),base=defaultState();return {...base,...saved,semesters:Array.isArray(saved.semesters)&&saved.semesters.length?saved.semesters:base.semesters,drafts:saved.drafts||{},criteria:saved.criteria||{},results:saved.results||{},pastRecords:Array.isArray(saved.pastRecords)?saved.pastRecords:[]};}catch(e){return defaultState();}}
+    function loadState(){
+      try{
+        const raw=localStorage.getItem(KEY);
+        if(!raw){
+          const legacyRaw=localStorage.getItem(LEGACY_KEY);
+          if(legacyRaw){
+            const legacy=JSON.parse(legacyRaw),base=defaultState();
+            const grades=legacy.grades&&typeof legacy.grades==='object'?legacy.grades:{};
+            if(Array.isArray(legacy.customCourses)){
+              legacy.customCourses.forEach(course=>{
+                if(!course||!Number.isInteger(course.semester)||course.semester<1||course.semester>8)return;
+                base.semesters[course.semester-1].courses.push({code:course.code,name:course.name,credits:Number(course.credits)});
+              });
+            }
+            Object.entries(grades).forEach(([code,grade])=>{
+              for(let si=0;si<base.semesters.length;si++){
+                const ci=base.semesters[si].courses.findIndex(course=>course.code===code);
+                if(ci===-1)continue;
+                const course=base.semesters[si].courses[ci];
+                const mapped=grade==='O'||grade==='A'? 'A' :
+                  grade==='B'? 'B' :
+                  grade==='C'? 'C' :
+                  grade==='D'? 'D' : 'R';
+                const key=base.semesters[si].id+':'+code;
+                base.drafts[key]=grade;
+                base.results[key]={grade:mapped,credits:course.credits,points:course.credits*gradePoints[mapped]};
+                break;
+              }
+            });
+            base.activeSemester=Number.isInteger(legacy.activeSemester)?Math.min(7,Math.max(0,legacy.activeSemester-1)):0;
+            base.onboarded=true;
+            return base;
+          }
+          return defaultState();
+        }
+        const saved=JSON.parse(raw),base=defaultState();
+        const semesters=Array.isArray(saved.semesters)&&saved.semesters.length?saved.semesters:base.semesters;
+        if(!Array.isArray(saved.semesters)||saved.semesters.length===0){
+          return {...base,...saved,semesters:base.semesters,drafts:saved.drafts&&typeof saved.drafts==='object'?saved.drafts:{},criteria:saved.criteria&&typeof saved.criteria==='object'?saved.criteria:{},results:saved.results&&typeof saved.results==='object'?saved.results:{},pastRecords:Array.isArray(saved.pastRecords)?saved.pastRecords:[]};
+        }
+        return {
+          ...base,
+          ...saved,
+          activeSemester:Number.isInteger(saved.activeSemester)?Math.min(semesters.length-1,Math.max(0,saved.activeSemester)):0,
+          semesters,
+          drafts:saved.drafts&&typeof saved.drafts==='object'?saved.drafts:{},
+          criteria:saved.criteria&&typeof saved.criteria==='object'?saved.criteria:{},
+          results:saved.results&&typeof saved.results==='object'?saved.results:{},
+          pastRecords:Array.isArray(saved.pastRecords)?saved.pastRecords:[]
+        };
+      }catch(e){
+        return defaultState();
+      }
+    }
     function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('storageNotice').classList.add('hidden');}catch(e){const n=$('storageNotice');n.textContent='Could not save your changes in this browser: '+e.message;n.classList.remove('hidden');}}
     function $(id){return document.getElementById(id)}
     function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -382,6 +436,9 @@
     function loadSample(){state=defaultState();state.onboarded=true;state.pastRecords=[{id:'sample-1',label:'1st Year',points:356,credits:44}];save();$('onboarding').classList.add('hidden');renderAll();toast('Sample record loaded · CGPA 8.09')}
     $('setupForm').onsubmit=e=>{e.preventDefault();state.name=$('setupName').value.trim()||DEFAULT_NAME;state.batch=$('setupBatch').value.trim()||DEFAULT_BATCH;state.onboarded=true;save();$('onboarding').classList.add('hidden');renderAll()};
     $('sampleSetup').onclick=loadSample;document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showView(b.dataset.tab));$('profileButton').onclick=profileModal;$('qrButton').onclick=openQrModal;$('openQr').onclick=openQrModal;$('whatsappButton').onclick=shareWhatsApp;$('quickPastButton').onclick=pastRecord;$('checkButton').onclick=openCheck;$('addSubjectButton').onclick=addSubject;$('addSemesterButton').onclick=addSemester;$('printHeaderButton').onclick=printGradeMemo;$('printCalculatorButton').onclick=printGradeMemo;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save();renderCalculator()});$('targetCgpa').oninput=renderWhatIf;$('lossCredits').oninput=renderWhatIf;
+    save();
+    window.addEventListener('pagehide',save);
+    window.addEventListener('beforeunload',save);
     if(!state.onboarded)$('onboarding').classList.remove('hidden');renderAll();updateVisitorCounter();
   })();
   </script>
