@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace this URL with the exact deployed Vercel URL if your project domain changes.
+Sitemap: https://sru-r25-cgpa-calculator.vercel.app/sitemap.xml
