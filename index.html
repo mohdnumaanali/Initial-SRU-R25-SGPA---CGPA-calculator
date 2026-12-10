@@ -244,7 +244,8 @@
     'use strict';
     const KEY='sru-r25-gpa-tracker-v1';
     const LEGACY_KEY='sru-r25-gpa-calculator';
-    const VISITOR_SESSION_KEY='sru-r25-visitor-counted-v1',VISITOR_VALUE_KEY='sru-r25-visitor-count-v1';
+    const VISITOR_VALUE_KEY='sru-r25-gpa-tracker-shared-visit-count-v1';
+    const VISITOR_COUNTER_URL='https://api.counterapi.dev/v1/sru-r25-gpa-tracker/visits/up';
     const DEFAULT_NAME='', SAMPLE_NAME='Mohammed Numaan Ali', DEFAULT_BATCH='R25 • CSE (AI & ML)';
     const curriculum=[
       {name:'Semester 1',courses:[['25HUM204HS101','Life Skills: Entrepreneurship, Language, Communication and Personality',4],['25EEE312ES103','Electrical and Electronics Engineering',4.5],['25SCI202BS106','Computational Chemistry and Biology',3],['25MAT310BS107','Calculus and Differential Equations',3.5],['25CAI310PC101','Discrete Mathematics',3.5],['25CAI002ES105','Design Thinking',1]]},
@@ -337,29 +338,18 @@
       const output=$('visitorCount');
       function cachedCount(){try{const value=Number(localStorage.getItem(VISITOR_VALUE_KEY));return Number.isFinite(value)&&value>=0?value:null}catch(e){return null}}
       function showCount(value){output.textContent=value==null?'Unavailable':Math.floor(value).toLocaleString();output.classList.remove('pending')}
-      let alreadyCounted=false;
-      try{alreadyCounted=sessionStorage.getItem(VISITOR_SESSION_KEY)!==null}catch(e){}
-      if(alreadyCounted){
-        let sessionValue=null;
-        try{const value=Number(sessionStorage.getItem(VISITOR_SESSION_KEY));if(Number.isFinite(value)&&value>=0)sessionValue=value}catch(e){}
-        showCount(sessionValue??cachedCount());
-        return;
-      }
-      try{sessionStorage.setItem(VISITOR_SESSION_KEY,'pending')}catch(e){}
+      const cached=cachedCount();
+      if(cached!==null)showCount(cached);
       const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),4500);
       try{
-        const response=await fetch('https://api.counterapi.dev/v1/sru-r25-gpa-tracker/visits/up',{cache:'no-store',signal:controller.signal});
+        const response=await fetch(VISITOR_COUNTER_URL,{cache:'no-store',signal:controller.signal});
         if(!response.ok)throw new Error(`Counter returned HTTP ${response.status}`);
         const data=await response.json(),count=Number(data.count??data.value);
         if(!Number.isFinite(count)||count<0)throw new Error('Counter returned an invalid value');
         try{localStorage.setItem(VISITOR_VALUE_KEY,String(count))}catch(e){}
-        try{sessionStorage.setItem(VISITOR_SESSION_KEY,String(count))}catch(e){}
         showCount(count);
       }catch(e){
-        const fallback=(cachedCount()??0)+1;
-        try{localStorage.setItem(VISITOR_VALUE_KEY,String(fallback))}catch(storageError){}
-        try{sessionStorage.setItem(VISITOR_SESSION_KEY,String(fallback))}catch(storageError){}
-        showCount(fallback);
+        if(cached===null)showCount(null);
       }finally{clearTimeout(timeout)}
     }
     function activeSem(){return state.semesters[state.activeSemester]||state.semesters[0]}
