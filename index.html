@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3c6d">
+  <meta name="description" content="Offline SR University R25 GPA and CGPA tracker for B.Tech CSE (AI & ML).">
+  <title>SRU R25 · GPA &amp; CGPA Tracker</title>
+  <style>
+    :root{color-scheme:dark;--bg:#070812;--bg2:#0b0d1b;--card:#121629;--card2:#171c32;--line:#252b45;--violet:#7c6cf0;--violet2:#6366f1;--text:#f6f7ff;--muted:#9299b4;--green:#57d6a0;--red:#ff778e;--amber:#f4c66b;--radius:20px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#20214b 0,transparent 45%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);font-size:14px}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #a69cff;outline-offset:2px}.hidden{display:none!important}.muted{color:var(--muted)}.shell{width:min(1120px,100%);margin:0 auto;padding:24px 24px 110px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.avatar{height:42px;width:42px;display:grid;place-items:center;border:1px solid #393764;border-radius:15px;background:linear-gradient(145deg,#282550,#17172c);color:#c7c1ff;font-weight:800;font-size:13px;flex-shrink:0}.brand-copy{min-width:0}.brand-name{font-weight:750;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:290px}.brand-meta{font-size:11px;color:var(--muted);margin-top:4px}.top-actions{display:flex;align-items:center;gap:9px}.icon-btn,.button,.tab,.semester-pill,.grade-button{border:1px solid var(--line);background:#15192a;color:var(--text);border-radius:12px}.icon-btn{height:40px;width:40px;display:grid;place-items:center;font-size:16px}.icon-btn:hover,.button:hover,.semester-pill:hover{border-color:#655bd5;background:#1a1e35}.button{padding:10px 15px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px}.button.primary{background:linear-gradient(110deg,#6e5fe0,#756af4);border-color:#8175fb;box-shadow:0 7px 22px #5147c433}.button.primary:hover{filter:brightness(1.12)}.button.subtle{background:#1b2036}.button.danger{color:#ff9baa}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:800;color:#aaa5f8}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:6px 0 23px}.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.12;letter-spacing:-.045em;margin:8px 0}.hero p{margin:0;color:var(--muted);line-height:1.6}.view{display:none}.view.active{display:block}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(150deg,#14182b,#101426);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 10px 34px #00000014}.stat-label{font-size:12px;color:#a0a6be;display:flex;align-items:center;justify-content:space-between;gap:8px}.stat-icon{height:30px;width:30px;border-radius:10px;display:grid;place-items:center;background:#252344;color:#a9a0ff}.stat-value{font-size:31px;font-weight:760;letter-spacing:-.05em;margin:14px 0 4px}.stat-detail{font-size:11px;color:var(--muted)}.stat-detail strong{color:#d9d9f9}.progress-track{height:7px;background:#282d42;border-radius:10px;overflow:hidden;margin:12px 0 7px}.progress-fill{height:100%;background:linear-gradient(90deg,#645be0,#a18eff);border-radius:inherit;transition:width .25s}.columns{grid-template-columns:1.35fr .85fr;align-items:start}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2,.panel-title{font-size:16px;margin:0;letter-spacing:-.02em}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.semester-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.semester-card{background:#151a2e;border:1px solid #252b45;border-radius:15px;padding:14px;text-align:left;transition:.18s}.semester-card:hover{border-color:#766cf0;transform:translateY(-1px)}.semester-card .sem-top{display:flex;justify-content:space-between;align-items:center}.semester-card b{font-size:13px}.semester-card .sem-grade{font-size:15px;color:#beb6ff;font-weight:750}.semester-card small{display:block;color:var(--muted);margin-top:7px;font-size:10px}.quick-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #242940}.quick-row:last-child{border-bottom:0;padding-bottom:0}.quick-row:first-child{padding-top:0}.quick-row strong{font-size:12px}.quick-row small{display:block;color:var(--muted);margin-top:4px;font-size:10px}.sync-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sync-card{display:flex;align-items:center;gap:13px}.qr-preview{width:64px;height:64px;background:#fff;border-radius:8px;padding:5px;flex:none}.notice{padding:11px 14px;border:1px solid #665aaf;background:#231f43;border-radius:12px;color:#ddd9ff;margin-bottom:14px;font-size:12px}.onboarding{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 0%,#24235a,#0a0b17 53%);display:grid;place-items:center;padding:20px;overflow:auto}.setup-card{width:min(520px,100%);padding:32px;background:#121629;border:1px solid #2a2e4a;border-radius:24px;box-shadow:0 30px 90px #0008}.cap{width:52px;height:52px;border-radius:17px;background:#282550;color:#c2baff;display:grid;place-items:center;font-size:23px;margin-bottom:20px}.setup-card h1{font-size:30px;letter-spacing:-.045em;line-height:1.14;margin:12px 0}.setup-card>p{color:var(--muted);line-height:1.65;margin:0 0 22px}.field{display:grid;gap:7px;margin:14px 0}.field label,.field-label{font-size:10px;font-weight:800;letter-spacing:.12em;color:#a9aec4}.field input,.field select,.text-input{width:100%;border:1px solid #2c324e;border-radius:11px;padding:12px;background:#0d1020;color:var(--text)}.setup-actions{display:grid;gap:9px;margin-top:18px}.setup-actions .button{width:100%;padding:12px}.setup-note{text-align:center;color:var(--muted);font-size:10px;margin-top:15px}.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#0b0d1bf0;border-top:1px solid #242940;backdrop-filter:blur(16px);display:flex;justify-content:center;gap:8px}.tab{width:min(180px,32vw);border-color:transparent;background:transparent;color:#9da3bb;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 12px;font-weight:650;font-size:12px}.tab.active{background:#242344;color:#c6c0ff;border-color:#39365f}.tab-icon{font-size:15px}.calculator-layout{display:grid;grid-template-columns:1fr;gap:14px}.sem-selector{display:flex;gap:7px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:thin}.semester-pill{white-space:nowrap;padding:9px 12px;font-size:11px;color:#c2c7d8}.semester-pill.active{background:#302d59;border-color:#7167db;color:#e3ddff}.course-table{width:100%;border-collapse:collapse}.course-table th{text-align:left;color:#8991ad;font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:750;padding:10px 8px;border-bottom:1px solid #2a3049}.course-table td{padding:12px 8px;border-bottom:1px solid #232941;vertical-align:middle}.course-table tr:last-child td{border-bottom:0}.course-code{font-size:9px;color:#a7a4e8;font-weight:700;letter-spacing:.04em}.course-name{font-size:12px;font-weight:580;margin-top:4px;line-height:1.4}.credits{font-size:11px;color:#d9dcef;white-space:nowrap}.mark-input{width:76px;background:#0b0e1b;border:1px solid #2e3450;color:white;border-radius:9px;padding:9px 8px;text-align:center}.grade-select,.criteria-select{background:#0d1020;border:1px solid #303550;color:#f5f5ff;border-radius:9px;padding:8px}.row-tools{display:flex;gap:4px;justify-content:flex-end}.mini-btn{border:0;background:transparent;color:#858ca6;padding:6px;border-radius:7px}.mini-btn:hover{color:white;background:#2c3047}.calc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}.mode-toggle{display:flex;background:#0e1120;border:1px solid #292f49;border-radius:10px;padding:3px}.mode-toggle button{border:0;background:transparent;color:#9da3bb;border-radius:7px;padding:7px 10px;font-size:10px}.mode-toggle button.active{background:#302d59;color:#e5e0ff}.table-wrap{overflow-x:auto}.semester-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0 0;margin-top:6px;border-top:1px solid #292f49}.summary-number{font-size:24px;font-weight:750}.criteria-list{max-height:min(58vh,520px);overflow:auto}.criteria-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 96px;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #252a41}.criteria-row:last-child{border-bottom:0}.criteria-name{font-size:11px;line-height:1.4}.criteria-marks{font-size:10px;color:var(--muted);margin-top:4px}.criteria-controls{display:flex;gap:4px;justify-content:flex-end}.criteria-controls button{border:1px solid #343953;background:#181d32;color:#aeb3c8;border-radius:8px;padding:6px 7px;font-size:9px}.criteria-controls button.active{border-color:#8176ee;background:#332f62;color:#eeeaff}.criteria-result{text-align:right;font-size:10px;color:#c7cbe0}.modal-backdrop{position:fixed;inset:0;z-index:20;background:#050610d9;display:grid;place-items:center;padding:18px}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:#121629;border:1px solid #303650;border-radius:20px;padding:20px;box-shadow:0 25px 80px #000b}.modal.small{width:min(440px,100%)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.modal-head h2{font-size:17px;margin:0}.modal-head p{color:var(--muted);font-size:11px;line-height:1.5;margin:6px 0 0}.preset-row{display:flex;gap:6px}.preset-row button{border:1px solid #383d59;background:#191e32;color:#c7cbe0;border-radius:8px;padding:7px 10px;font-size:10px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #292f49}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .wide{grid-column:1/-1}.toast{position:fixed;z-index:30;bottom:82px;left:50%;transform:translateX(-50%);background:#252943;border:1px solid #4b5272;color:#fff;border-radius:11px;padding:10px 15px;font-size:11px;box-shadow:0 10px 28px #0008;max-width:90vw}.whatif-input{max-width:170px}.loss-result{font-size:12px;line-height:1.6;color:#c6cadb}.loss-result strong{color:#f5f3ff}.empty-state{text-align:center;color:var(--muted);padding:26px 8px;font-size:12px}.profile-name-edit{display:flex;gap:8px;align-items:center}.profile-name-edit .text-input{flex:1}
+    @media(max-width:780px){.shell{padding:18px 15px 105px}.topbar{margin-bottom:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.hero .button{align-self:flex-start}.card{padding:16px}.course-table th:nth-child(4),.course-table td:nth-child(4){min-width:95px}.course-table th:last-child,.course-table td:last-child{min-width:70px}}
+    @media(max-width:480px){.brand-meta{font-size:9px}.brand-name{max-width:205px;font-size:12px}.avatar{width:38px;height:38px}.top-actions{gap:6px}.top-actions .icon-btn{height:36px;width:36px}.shell{padding-left:12px;padding-right:12px}.stats{gap:9px}.stat-value{font-size:27px}.stat-card{padding:13px}.semester-grid{gap:8px}.semester-card{padding:11px}.semester-card b{font-size:12px}.card{border-radius:17px}.setup-card{padding:25px 20px}.criteria-row{grid-template-columns:minmax(0,1fr) 96px 70px;gap:6px}.criteria-controls button{padding:6px 5px}.criteria-select{padding:7px 4px;font-size:10px}.course-table td{padding:10px 6px}.course-table th{padding:8px 6px}.course-code{font-size:8px}.course-name{font-size:11px}.mark-input{width:60px}.grade-select{padding:7px 4px}.tab{font-size:10px;padding:10px 6px}.tab-icon{font-size:13px}}
+    :root{color-scheme:light;--bg:#f4f8fc;--bg2:#ffffff;--card:#ffffff;--card2:#f8fafc;--line:#cbd5e1;--violet:#15589e;--violet2:#0284c7;--text:#0f172a;--muted:#64748b;--green:#047857;--red:#b91c1c;--amber:#a16207}
+    body{background:linear-gradient(180deg,#f4f8fc 0,#edf5fc 100%);color:#0f172a}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0284c7;outline-offset:2px}
+    .muted,.brand-meta,.hero p,.section-head p,.semester-card small,.quick-row small,.setup-card>p,.setup-note,.modal-head p,.empty-state,.criteria-marks{color:#64748b}
+    .shell{color:#0f172a}
+    .topbar{width:auto;margin:-24px -24px 28px;padding:16px 24px;background:linear-gradient(110deg,#0b3c6d,#15589e 62%,#0284c7);color:#fff;box-shadow:0 8px 24px #0b3c6d24}
+    .avatar{border:1px solid #ffffff55;background:#ffffff20;color:#fff}
+    .brand-meta{color:#dbeafe}
+    .topbar .icon-btn{background:#ffffff16;border-color:#ffffff60;color:#fff}
+    .topbar .icon-btn:hover{background:#ffffff2b;border-color:#fff}
+    .icon-btn,.button,.tab,.semester-pill,.grade-button{border-color:#cbd5e1;background:#f1f5f9;color:#0f172a}
+    .icon-btn:hover,.button:hover,.semester-pill:hover{border-color:#7dd3fc;background:#e0f2fe;color:#0b3c6d}
+    .button{box-shadow:0 1px 2px #0f172a0b}
+    .button.primary{background:linear-gradient(110deg,#0b3c6d,#15589e);border-color:#0b3c6d;color:#fff;box-shadow:0 5px 16px #0b3c6d24}
+    .button.primary:hover{background:linear-gradient(110deg,#15589e,#0284c7);filter:none}
+    .button.subtle{background:#e0f2fe;border-color:#bae6fd;color:#0b3c6d}
+    .button.danger{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+    .eyebrow{color:#1d4ed8}
+    .card,.setup-card,.modal{background:#fff;border:1px solid #cbd5e1;box-shadow:0 8px 24px #0b3c6d0d}
+    .card{background:#fff}
+    .stat-label{color:#475569}
+    .stat-value,.summary-number,.panel-title,.section-head h2,.quick-row strong,.semester-card b{color:#0f172a}
+    .stat-detail,.section-head p{color:#64748b}
+    .stat-detail strong{color:#0b3c6d}
+    .stat-icon,.cap{background:#e0f2fe;color:#0b3c6d}
+    .progress-track{background:#dbeafe}
+    .progress-fill{background:linear-gradient(90deg,#15589e,#0284c7)}
+    .semester-card{background:#f8fafc;border-color:#cbd5e1}
+    .semester-card:hover{border-color:#0284c7;background:#eff6ff}
+    .semester-card .sem-grade{color:#1d4ed8}
+    .quick-row{border-color:#e2e8f0}
+    .notice{border-color:#bae6fd;background:#eff6ff;color:#0b3c6d}
+    .onboarding{background:radial-gradient(ellipse at 50% 0%,#dbeafe,#f4f8fc 58%);color:#0f172a}
+    .setup-card{box-shadow:0 24px 70px #0b3c6d1a}
+    .field label,.field-label{color:#334155}
+    .field input,.field select,.text-input,.mark-input,.grade-select,.criteria-select,.whatif-input{background:#fff;border:1px solid #cbd5e1;color:#0f172a}
+    .field input::placeholder,.mark-input::placeholder{color:#94a3b8}
+    .bottom-nav{background:#fffF;border-top:1px solid #cbd5e1;box-shadow:0 -6px 20px #0b3c6d0b}
+    .tab{background:transparent;color:#475569}
+    .tab.active{background:#0b3c6d;color:#fff;border-color:#0b3c6d}
+    .semester-pill{background:#f1f5f9;color:#334155}
+    .semester-pill.active{background:#15589e;border-color:#15589e;color:#fff}
+    .course-table th{background:#f1f5f9;color:#334155;border-bottom-color:#cbd5e1}
+    .course-table td{border-bottom-color:#e2e8f0;color:#0f172a}
+    .course-code{color:#1d4ed8}
+    .credits{color:#334155}
+    .mark-input{text-align:center}
+    .grade-select,.criteria-select{color:#0f172a}
+    .mini-btn{color:#64748b}
+    .mini-btn:hover{background:#e0f2fe;color:#0b3c6d}
+    .mode-toggle{background:#f1f5f9;border-color:#cbd5e1}
+    .mode-toggle button{color:#475569}
+    .mode-toggle button.active{background:#0b3c6d;color:#fff}
+    .semester-summary{border-top-color:#cbd5e1}
+    .criteria-row{border-bottom-color:#e2e8f0}
+    .criteria-result{color:#334155}
+    .criteria-controls button,.preset-row button{border-color:#cbd5e1;background:#f1f5f9;color:#334155}
+    .criteria-controls button.active,.preset-row button:hover{border-color:#7dd3fc;background:#e0f2fe;color:#0b3c6d}
+    .modal-backdrop{background:#0f172a66}
+    .modal-head h2{color:#0f172a}
+    .modal-foot{border-top-color:#e2e8f0}
+    .loss-result{color:#475569}
+    .loss-result strong{color:#0b3c6d}
+    .toast{background:#0b3c6d;border-color:#15589e;color:#fff;box-shadow:0 8px 22px #0b3c6d2e}
+    .course-table td b{color:#047857!important}
+    .course-table td b[style*="#ff8b9b"]{color:#b91c1c!important;background:#fef2f2;padding:2px 6px;border-radius:6px}
+    @media(max-width:780px){.topbar{margin:-18px -15px 24px;padding:14px 15px}}
+    @media(max-width:480px){.topbar{margin:-18px -12px 24px;padding:13px 12px}.topbar .brand-name{color:#fff}}
+    .pdf-short{display:none}
+    .print-results-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:13px 15px;border:1px solid #bfdbfe;border-radius:13px;background:linear-gradient(110deg,#eff6ff,#fff)}
+    .print-results-action p{margin:0;color:#475569;font-size:11px}
+    .visitor-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding:16px 19px;border:1px solid #bfdbfe;border-radius:16px;background:linear-gradient(110deg,#fff,#eff6ff);box-shadow:0 8px 24px #0b3c6d0d}
+    .visitor-title{display:flex;align-items:center;gap:10px;color:#0b3c6d;font-size:12px;font-weight:750}
+    .visitor-pulse{width:9px;height:9px;flex:none;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 #16a34a66;animation:visitor-pulse 1.8s infinite}
+    @keyframes visitor-pulse{0%{box-shadow:0 0 0 0 #16a34a66}70%{box-shadow:0 0 0 8px #16a34a00}100%{box-shadow:0 0 0 0 #16a34a00}}
+    .visitor-caption{margin-top:4px;color:#64748b;font-size:10px}
+    .visitor-count{min-width:76px;color:#0b3c6d;font-size:24px;font-weight:800;text-align:right}
+    .visitor-count.pending{font-size:12px;font-weight:600}
+    #printReport{display:none}
+    .print-report{max-width:900px;margin:0 auto;padding:24px;color:#0f172a;background:#fff;font-family:Arial,Helvetica,sans-serif}
+    .memo-heading{padding-bottom:14px;border-bottom:3px solid #0b3c6d}
+    .memo-university{color:#0b3c6d;font-size:21px;font-weight:800;letter-spacing:.04em}
+    .memo-title{margin-top:4px;color:#334155;font-size:12px;font-weight:700;letter-spacing:.13em}
+    .memo-date{margin-top:7px;color:#64748b;font-size:10px}
+    .memo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+    .memo-stat{padding:9px 10px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc}
+    .memo-label{color:#64748b;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .memo-value{margin-top:4px;color:#0f172a;font-size:13px;font-weight:750}
+    .memo-section{margin-top:18px;break-inside:avoid}
+    .memo-section h2{margin:0 0 8px;color:#0b3c6d;font-size:13px}
+    .memo-subtitle{margin:-3px 0 7px;color:#475569;font-size:9px}
+    .memo-table{width:100%;border-collapse:collapse;font-size:9px}
+    .memo-table th,.memo-table td{padding:6px 7px;border:1px solid #cbd5e1;text-align:left;vertical-align:top}
+    .memo-table th{background:#eff6ff;color:#0b3c6d;font-weight:700}
+    .memo-table .numeric{text-align:right;white-space:nowrap}
+    .memo-empty{padding:12px;border:1px dashed #94a3b8;color:#64748b;font-size:10px}
+    .memo-signoff{display:flex;justify-content:space-between;gap:20px;margin-top:30px;color:#475569;font-size:9px}
+    .memo-signoff span{min-width:160px;padding-top:6px;border-top:1px solid #94a3b8}
+    @media(max-width:480px){.pdf-long{display:none}.pdf-short{display:inline}.top-actions .pdf-action{padding:8px 9px;font-size:10px}.print-results-action{align-items:flex-start;flex-direction:column}.visitor-card{padding:14px}.memo-stats{grid-template-columns:1fr 1fr}}
+    @media print{
+      @page{margin:14mm;size:auto}
+      html,body{min-width:0!important;margin:0!important;background:#fff!important;color:#111827!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .shell{width:auto!important;margin:0!important;padding:0!important;color:#111827!important}
+      .topbar,.bottom-nav,#onboarding,#modalRoot,#toast,.visitor-card,.no-print{display:none!important}
+      .view,.view.active{display:none!important}
+      button,.button,.icon-btn,.tab,.mini-btn,.semester-pill{display:none!important}
+      input,select,textarea{border:0!important;box-shadow:none!important;outline:0!important;background:transparent!important;color:#111827!important}
+      #printReport{display:block!important}
+      .print-report{max-width:none;margin:0;padding:0;color:#111827!important;background:#fff!important}
+      .print-report *{box-shadow:none!important;text-shadow:none!important}
+      .print-report button,.print-report input,.print-report select{border:0!important;outline:0!important;background:transparent!important;color:#111827!important;appearance:none!important}
+      .memo-section,.memo-stats,.memo-heading,.memo-table tr{break-inside:avoid}
+      .memo-table{font-size:8pt}
+      .memo-table th,.memo-table td{padding:5px 6px}
+      .memo-section h2,.memo-university{color:#0b3c6d!important}
+      .memo-stat,.memo-table th{background:#eff6ff!important}
+    }
+  </style>
+</head>
+<body>
+  <div id="onboarding" class="onboarding hidden">
+    <form id="setupForm" class="setup-card">
+      <div class="cap" aria-hidden="true">🎓</div>
+      <div class="eyebrow">SR UNIVERSITY • R25</div>
+      <h1>Set Up Your GPA Tracker</h1>
+      <p>Track relative grading SGPA across all 8 semesters, follow your CGPA goals, and share your progress with an offline QR card. Your data stays on this device.</p>
+      <div class="field"><label for="setupName">YOUR NAME</label><input id="setupName" maxlength="60" value="Mohammed Numaan Ali" required></div>
+      <div class="field"><label for="setupBatch">BATCH / BRANCH</label><input id="setupBatch" maxlength="80" value="R25 • CSE (AI &amp; ML)" required></div>
+      <div class="setup-actions">
+        <button class="button primary" type="submit">Start Tracking <span aria-hidden="true">→</span></button>
+        <button class="button subtle" type="button" id="sampleSetup">Try sample data · 356 / 440 = 8.09 CGPA</button>
+      </div>
+      <div class="setup-note">No account needed · Works offline · Stored privately in your browser</div>
+    </form>
+  </div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="avatar" id="avatar">MN</div>
+        <div class="brand-copy"><div class="brand-name" id="headerName">Mohammed Numaan Ali</div><div class="brand-meta" id="headerBatch">R25 • CSE (AI &amp; ML)</div></div>
+      </div>
+      <div class="top-actions">
+        <button class="button subtle pdf-action" id="printHeaderButton" type="button" aria-label="Download / Print PDF" title="Download / Print PDF"><span aria-hidden="true">▤</span><span class="pdf-long">Download / Print PDF</span><span class="pdf-short">Save PDF</span></button>
+        <button class="icon-btn" id="profileButton" aria-label="Switch or edit profile" title="Profile">⌄</button>
+        <button class="icon-btn" id="qrButton" aria-label="Share QR card" title="Share QR card">▦</button>
+      </div>
+    </header>
+
+    <section id="dashboardView" class="view active">
+      <div class="hero"><div><div class="eyebrow">YOUR ACADEMIC SNAPSHOT</div><h1>Keep your goals in sight.</h1><p>One place for your semester scores, credit points, and CGPA journey.</p></div><button class="button subtle" id="quickPastButton">＋ Quick past record</button></div>
+      <div id="storageNotice" class="notice hidden" role="status"></div>
+      <div class="grid stats">
+        <article class="card"><div class="stat-label">Overall CGPA <span class="stat-icon">↗</span></div><div class="stat-value" id="overallCgpa">—</div><div class="stat-detail" id="overallPoints">No checked results yet</div></article>
+        <article class="card"><div class="stat-label">Total credit points <span class="stat-icon">✦</span></div><div class="stat-value" id="totalPoints">0</div><div class="stat-detail" id="maxPoints">Secured across recorded courses</div></article>
+        <article class="card"><div class="stat-label">Credits earned <span class="stat-icon">◈</span></div><div class="stat-value"><span id="earnedCredits">0</span><small style="font-size:15px;color:#9198b1"> / 170</small></div><div class="progress-track"><div class="progress-fill" id="creditsProgress" style="width:0"></div></div><div class="stat-detail" id="progressLabel">0% of curriculum credits recorded</div></article>
+        <article class="card"><div class="stat-label">2-Sem CGPA <span class="stat-icon">⌁</span></div><div class="stat-value" id="twoSemCgpa">—</div><div class="stat-detail">Semesters 1 + 2 combined, credit-weighted</div></article>
+      </div>
+      <div class="grid columns">
+        <section class="card"><div class="section-head"><div><h2>Semester progress</h2><p>Tap a semester to enter marks and check criteria.</p></div><span class="muted" id="semesterCount">8 semesters</span></div><div class="semester-grid" id="dashboardSemesters"></div></section>
+        <div class="grid">
+          <section class="card"><div class="section-head"><div><h2>Friends &amp; QR Sync</h2><p>Share a compact academic card, even offline.</p></div></div><div class="sync-card"><canvas id="qrMini" class="qr-preview" width="148" height="148" aria-label="Offline QR card"></canvas><div><strong style="font-size:12px">Your progress card</strong><div class="muted" style="font-size:10px;margin-top:5px">Scan to read your R25 summary</div><button class="button subtle" style="padding:7px 10px;margin-top:9px;font-size:10px" id="openQr">Open share card</button></div></div><div class="sync-actions"><button class="button" id="whatsappButton">↗ WhatsApp summary</button></div></section>
+          <section class="card"><div class="section-head"><div><h2>Grade scale</h2><p>Criteria workflow maps marks to grade points.</p></div></div><div class="quick-row"><div><strong>A · 10 points / credit</strong><small>At or above chosen cutoff</small></div><b style="color:#a89eff">10</b></div><div class="quick-row"><div><strong>B · 8 points / credit</strong><small>Within 10 marks below cutoff</small></div><b style="color:#aaa5f6">8</b></div><div class="quick-row"><div><strong>C / D / R</strong><small>6 / 4 / 0 points per credit</small></div><b>6 · 4 · 0</b></div></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculatorView" class="view">
+      <div class="hero"><div><div class="eyebrow">MARKS → CHECK → CRITERIA</div><h1>Semester calculator</h1><p>Enter marks or grades, then check to confirm criteria and calculate results.</p></div><button class="button subtle" id="addSemesterButton">＋ Add semester</button></div>
+      <div class="card"><div class="sem-selector" id="semesterSelector" aria-label="Choose semester"></div>
+        <div class="calc-toolbar"><div><h2 class="panel-title" id="activeSemTitle">Semester 1</h2><div class="muted" style="font-size:10px;margin-top:5px" id="activeSemMeta"></div></div><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><div class="mode-toggle" role="group" aria-label="Entry mode"><button type="button" class="active" data-mode="marks">Marks</button><button type="button" data-mode="grades">Grades</button></div><button class="button primary" id="checkButton">✓ Check</button></div></div>
+        <div class="table-wrap"><table class="course-table"><thead><tr><th>Course</th><th>Credits</th><th id="entryHeading">Marks / 100</th><th>Checked grade</th><th></th></tr></thead><tbody id="courseRows"></tbody></table><div id="emptyCourses" class="empty-state hidden">No courses in this semester yet. Add a subject to get started.</div></div>
+        <div style="display:flex;justify-content:flex-start;padding-top:12px"><button class="button" id="addSubjectButton">＋ Add subject</button></div>
+        <div class="semester-summary"><div><div class="muted" style="font-size:10px">CHECKED RESULTS</div><div class="muted" id="activeSemPoints" style="font-size:11px;margin-top:5px">Marks are drafts until you press Check.</div></div><div style="text-align:right"><div class="muted" style="font-size:9px;letter-spacing:.1em">SEMESTER SGPA</div><div class="summary-number" id="activeSemSgpa">—</div></div></div>
+        <div class="print-results-action no-print"><p>Save a clean SR University grade memo with your checked results.</p><button class="button primary" id="printCalculatorButton" type="button">▤ Download / Print PDF</button></div>
+      </div>
+      <div class="muted" style="font-size:10px;text-align:center;margin-top:14px">Max points = credits × 10 · SGPA = secured points ÷ maximum points × 10</div>
+    </section>
+
+    <section id="whatifView" class="view">
+      <div class="hero"><div><div class="eyebrow">PLAN YOUR NEXT MOVE</div><h1>What if?</h1><p>Explore the SGPA you need and the impact of grade changes.</p></div></div>
+      <div class="grid columns">
+        <section class="card"><div class="section-head"><div><h2>Required future SGPA</h2><p>Based on your recorded credits and the 170-credit curriculum.</p></div></div>
+          <div class="field"><label for="targetCgpa">TARGET CGPA</label><input class="whatif-input" type="number" id="targetCgpa" min="0" max="10" step=".01" value="8.5"></div>
+          <div id="requiredSgpaResult" class="notice" style="margin:15px 0 0">Add checked results to explore a target.</div>
+          <div class="muted" style="font-size:10px;line-height:1.6;margin-top:11px">Assumes all remaining curriculum credits are completed at a uniform future SGPA. Past records count toward the curriculum total.</div>
+        </section>
+        <section class="card"><div class="section-head"><div><h2>Grade A → Grade B loss</h2><p>Each affected credit loses 2 secured points.</p></div></div><div class="field"><label for="lossCredits">SUBJECT CREDITS DROPPING FROM A TO B</label><input class="whatif-input" type="number" id="lossCredits" min="0" step=".5" value="3"></div><div id="lossResult" class="loss-result"></div></section>
+      </div>
+    </section>
+    <footer class="visitor-card" aria-label="Visitor counter">
+      <div><div class="visitor-title"><span class="visitor-pulse" aria-hidden="true"></span>Total Students &amp; Visitors</div><div class="visitor-caption">SRU R25 GPA Tracker · visits counted once per browser session</div></div>
+      <output id="visitorCount" class="visitor-count pending" aria-live="polite">Loading…</output>
+    </footer>
+  </main>
+
+  <section id="printReport" aria-label="SR University grade memo"></section>
+  <nav class="bottom-nav" aria-label="Main navigation"><button class="tab active" data-tab="dashboard"><span class="tab-icon">⌂</span>Dashboard</button><button class="tab" data-tab="calculator"><span class="tab-icon">▤</span>Calculator</button><button class="tab" data-tab="whatif"><span class="tab-icon">⌁</span>What-If</button></nav>
+  <div id="modalRoot"></div><div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const KEY='sru-r25-gpa-tracker-v1';
+    const VISITOR_SESSION_KEY='sru-r25-visitor-counted-v1',VISITOR_VALUE_KEY='sru-r25-visitor-count-v1';
+    const DEFAULT_NAME='Mohammed Numaan Ali', DEFAULT_BATCH='R25 • CSE (AI & ML)';
+    const curriculum=[
+      {name:'Semester 1',courses:[['25HUM204HS101','Life Skills: Entrepreneurship, Language, Communication and Personality',4],['25EEE312ES103','Electrical and Electronics Engineering',4.5],['25SCI202BS106','Computational Chemistry and Biology',3],['25MAT310BS107','Calculus and Differential Equations',3.5],['25CAI310PC101','Discrete Mathematics',3.5],['25CAI002ES105','Design Thinking',1]]},
+      {name:'Semester 2',courses:[['25CAI314PC102','Problem Solving using Python Programming',5.5],['25MAT310BS108','Linear Algebra and Numerical Methods',3.5],['25MAT310BS109','Probability and Statistics',3.5],['25CAI312ES101','Computer Organization and Architecture',4.5],['25SCI312BS101','Applied Physics for Computer Science and Engineering',4.5],['25HUM102HS103','Indian Constitution and Ancient Knowledge',2],['25HUM002AU401','Hobbies, Co-Curricular and Extra-Curricular Elective',1]]},
+      {name:'Semester 3',courses:[['25CAI202PC201','Data Analytics and Visualization',3],['25CAI302PC202','Information Management System',4],['25CAI402PC203','Operating Systems and Computer Networks',5],['25CAI204PC204','Web Technologies and Mobile Programming',4],['25CAI102PC205','Cloud Computing',2],['25CAI004PC206','AI Assisted Coding',2]]},
+      {name:'Semester 4',courses:[['25CAI314PC207','Data Structures',5.5],['OE-1','Open Elective - I',3],['25CAI302ES201','Cyber Security',4],['25CAI314ES202','Machine Learning',5.5],['SC-1','Specialization Core - I',5]]},
+      {name:'Semester 5',courses:[['25CAI314ES301','Algorithms',5.5],['25CAI314PC301','Artificial Intelligence and Deep Learning',5.5],['25CAI202PC302','Software Engineering and System Design',3],['25CIV200HS301','Sustainability and Ethical Innovation',2],['25HUM104HS201','Critical Thinking and Interpersonal Skills',3],['25CAI002PR401','Undergraduate Research in Computer Science',1]]},
+      {name:'Semester 6',courses:[['SC-2','Specialization Core - II',4],['25CAI304PC303','High Performance Computing',5],['SE-1','Specialization Elective - I',3],['25HUM006HS202','Quantitative Aptitude and Logical Reasoning',3],['SE-2','Specialization Elective - II',3],['25CAI304PC304','Competitive Programming',5]]},
+      {name:'Semester 7',courses:[['25CAI010PR402','Capstone Project with Design Thinking',5],['PE-1','Professional Elective - I',3],['PE-2','Professional Elective - II',3],['PE-3','Professional Elective - III',3],['PE-4','Professional Elective - IV',3],['OE-2','Open Elective - II',3]]},
+      {name:'Semester 8',courses:[['25CAI040PR404','Major Project / Industrial Internship / Start-up',20]]}
+    ];
+    const gradePoints={A:10,B:8,C:6,D:4,R:0};
+    const defaultState=()=>({name:DEFAULT_NAME,batch:DEFAULT_BATCH,onboarded:false,activeSemester:0,mode:'marks',semesters:curriculum.map((s,i)=>({id:'sem'+(i+1),name:s.name,courses:s.courses.map((c)=>({code:c[0],name:c[1],credits:c[2]}))})),drafts:{},criteria:{},results:{},pastRecords:[]});
+    let state=loadState(),toastTimer;
+    function loadState(){try{const raw=localStorage.getItem(KEY);if(!raw)return defaultState();const saved=JSON.parse(raw),base=defaultState();return {...base,...saved,semesters:Array.isArray(saved.semesters)&&saved.semesters.length?saved.semesters:base.semesters,drafts:saved.drafts||{},criteria:saved.criteria||{},results:saved.results||{},pastRecords:Array.isArray(saved.pastRecords)?saved.pastRecords:[]};}catch(e){return defaultState();}}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('storageNotice').classList.add('hidden');}catch(e){const n=$('storageNotice');n.textContent='Could not save your changes in this browser: '+e.message;n.classList.remove('hidden');}}
+    function $(id){return document.getElementById(id)}
+    function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function number(n,d=2){return Number.isFinite(n)?n.toFixed(d):'—'}
+    function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2600)}
+    function renderPrintReport(){
+      const t=totalStats(),firstTwo=state.semesters.slice(0,2).map((_,i)=>semStats(i));
+      const twoCredits=firstTwo.reduce((sum,sem)=>sum+sem.credits,0),twoPoints=firstTwo.reduce((sum,sem)=>sum+sem.secured,0);
+      const twoCgpa=twoCredits?twoPoints/twoCredits:null;
+      const sections=state.semesters.map((semester,si)=>{
+        const checked=semester.courses.map((course,ci)=>({course,result:courseResult(si,ci)})).filter(item=>item.result);
+        if(!checked.length)return'';
+        const stats=semStats(si);
+        const rows=checked.map(({course,result})=>`<tr><td>${esc(course.name)}</td><td>${esc(course.code)}</td><td class="numeric">${number(result.credits,1)}</td><td>${esc(result.grade)}</td><td class="numeric">${number(result.credits?result.points/result.credits:0,1)}</td><td class="numeric">${number(result.points)}</td></tr>`).join('');
+        return `<section class="memo-section"><h2>${esc(semester.name)} · SGPA ${number(stats.sgpa)} · ${number(stats.credits,1)} credits</h2><table class="memo-table"><thead><tr><th>Subject</th><th>Course code</th><th class="numeric">Credits</th><th>Grade</th><th class="numeric">Grade point</th><th class="numeric">Credit points</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+      }).join('');
+      const pastRecords=state.pastRecords.length?`<section class="memo-section"><h2>Additional past records</h2><table class="memo-table"><thead><tr><th>Record</th><th class="numeric">Credits</th><th class="numeric">Credit points</th><th class="numeric">Maximum points</th></tr></thead><tbody>${state.pastRecords.map(record=>`<tr><td>${esc(record.label)}</td><td class="numeric">${number(record.credits,1)}</td><td class="numeric">${number(record.points)}</td><td class="numeric">${number(record.credits*10)}</td></tr>`).join('')}</tbody></table></section>`:'';
+      $('printReport').innerHTML=`<article class="print-report"><header class="memo-heading"><div class="memo-university">SR UNIVERSITY</div><div class="memo-title">GRADE MEMO · R25 CSE (AI &amp; ML)</div><div class="memo-date">Generated ${esc(new Date().toLocaleDateString())}</div></header><div class="memo-stats"><div class="memo-stat"><div class="memo-label">Student Name</div><div class="memo-value">${esc(state.name||DEFAULT_NAME)}</div></div><div class="memo-stat"><div class="memo-label">Batch / Branch</div><div class="memo-value">${esc(state.batch||DEFAULT_BATCH)}</div></div><div class="memo-stat"><div class="memo-label">Overall CGPA</div><div class="memo-value">${number(t.cgpa)}</div></div><div class="memo-stat"><div class="memo-label">2-Semester CGPA</div><div class="memo-value">${number(twoCgpa)}</div></div><div class="memo-stat"><div class="memo-label">Total Credit Points</div><div class="memo-value">${number(t.secured)} / ${number(t.max)}</div></div></div><div class="memo-section"><h2>Checked semester results</h2>${sections||'<div class="memo-empty">No checked semester results are available yet.</div>'}</div>${pastRecords}<div class="memo-date">Student report generated from the SRU R25 GPA Tracker.</div></article>`;
+    }
+    function printGradeMemo(){renderPrintReport();window.print()}
+    async function updateVisitorCounter(){
+      const output=$('visitorCount');
+      function cachedCount(){try{const value=Number(localStorage.getItem(VISITOR_VALUE_KEY));return Number.isFinite(value)&&value>=0?value:null}catch(e){return null}}
+      function showCount(value){output.textContent=value==null?'Unavailable':Math.floor(value).toLocaleString();output.classList.remove('pending')}
+      let alreadyCounted=false;
+      try{alreadyCounted=sessionStorage.getItem(VISITOR_SESSION_KEY)!==null}catch(e){}
+      if(alreadyCounted){
+        let sessionValue=null;
+        try{const value=Number(sessionStorage.getItem(VISITOR_SESSION_KEY));if(Number.isFinite(value)&&value>=0)sessionValue=value}catch(e){}
+        showCount(sessionValue??cachedCount());
+        return;
+      }
+      try{sessionStorage.setItem(VISITOR_SESSION_KEY,'pending')}catch(e){}
+      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),4500);
+      try{
+        const response=await fetch('https://api.counterapi.dev/v1/sru-r25-gpa-tracker/visits/up',{cache:'no-store',signal:controller.signal});
+        if(!response.ok)throw new Error(`Counter returned HTTP ${response.status}`);
+        const data=await response.json(),count=Number(data.count??data.value);
+        if(!Number.isFinite(count)||count<0)throw new Error('Counter returned an invalid value');
+        try{localStorage.setItem(VISITOR_VALUE_KEY,String(count))}catch(e){}
+        try{sessionStorage.setItem(VISITOR_SESSION_KEY,String(count))}catch(e){}
+        showCount(count);
+      }catch(e){
+        const fallback=(cachedCount()??0)+1;
+        try{localStorage.setItem(VISITOR_VALUE_KEY,String(fallback))}catch(storageError){}
+        try{sessionStorage.setItem(VISITOR_SESSION_KEY,String(fallback))}catch(storageError){}
+        showCount(fallback);
+      }finally{clearTimeout(timeout)}
+    }
+    function activeSem(){return state.semesters[state.activeSemester]||state.semesters[0]}
+    function courseKey(si,ci){return activeSem().id+':'+activeSem().courses[ci].code}
+    function courseResult(si,ci){return state.results[state.semesters[si].id+':'+state.semesters[si].courses[ci].code]}
+    function totalStats(){let secured=0,max=0,credits=0;state.semesters.forEach((s,si)=>s.courses.forEach((c,ci)=>{const r=courseResult(si,ci);if(r){secured+=r.points;max+=r.credits*10;credits+=r.credits}}));state.pastRecords.forEach(r=>{secured+=r.points;max+=r.credits*10;credits+=r.credits});return{secured,max,credits,cgpa:max?secured/max*10:null}}
+    function semStats(si){let secured=0,max=0,credits=0;state.semesters[si].courses.forEach((c,ci)=>{const r=courseResult(si,ci);if(r){secured+=r.points;max+=r.credits*10;credits+=r.credits}});return{secured,max,credits,sgpa:max?secured/max*10:null}}
+    function creditsTotal(){return state.semesters.reduce((a,s)=>a+s.courses.reduce((b,c)=>b+Number(c.credits||0),0),0)}
+    function renderHeader(){const name=state.name||DEFAULT_NAME;$('headerName').textContent=name;$('headerBatch').textContent=state.batch||DEFAULT_BATCH;$('avatar').textContent=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
+    function renderDashboard(){const t=totalStats(),earned=Math.min(170,t.credits),pct=Math.min(100,earned/170*100);$('overallCgpa').textContent=t.cgpa==null?'—':number(t.cgpa);$('overallPoints').textContent=t.max?`${number(t.secured)} / ${number(t.max)} points`:'No checked results yet';$('totalPoints').textContent=number(t.secured);$('maxPoints').textContent=t.max?`Maximum ${number(t.max)} points across recorded courses`:'Secured across recorded courses';$('earnedCredits').textContent=number(earned,1).replace(/\.0$/,'');$('creditsProgress').style.width=pct+'%';$('progressLabel').textContent=`${Math.round(pct)}% of curriculum credits recorded`;$('semesterCount').textContent=`${state.semesters.length} semesters`;const two=semStats(0),twoB=semStats(1),sumMax=two.max+twoB.max,sumPoints=two.secured+twoB.secured;$('twoSemCgpa').textContent=sumMax?number(sumPoints/sumMax*10):'—';$('dashboardSemesters').innerHTML=state.semesters.map((s,si)=>{const st=semStats(si);return `<button class="semester-card" data-open-sem="${si}"><span class="sem-top"><b>${esc(s.name)}</b><span class="sem-grade">${st.sgpa==null?'—':number(st.sgpa)}</span></span><small>${number(st.credits,1).replace(/\.0$/,'')} / ${number(s.courses.reduce((a,c)=>a+Number(c.credits),0),1).replace(/\.0$/,'')} credits recorded</small></button>`}).join('');document.querySelectorAll('[data-open-sem]').forEach(b=>b.onclick=()=>{state.activeSemester=Number(b.dataset.openSem);showView('calculator')});drawQr($('qrMini'),qrPayload())}
+    function renderCalculator(){const selector=$('semesterSelector');selector.innerHTML=state.semesters.map((s,i)=>`<button class="semester-pill ${i===state.activeSemester?'active':''}" data-sem="${i}">${esc(s.name.replace('Semester ','Sem '))}</button>`).join('')+`<button class="semester-pill" id="selectorAddSem">＋ Sem</button>`;selector.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{state.activeSemester=Number(b.dataset.sem);save();renderAll()});$('selectorAddSem').onclick=addSemester;
+      const si=state.activeSemester,s=activeSem(),st=semStats(si);$('activeSemTitle').textContent=s.name;$('activeSemMeta').textContent=`${s.courses.length} subjects · ${number(s.courses.reduce((a,c)=>a+Number(c.credits),0),1).replace(/\.0$/,'')} curriculum credits`;$('entryHeading').textContent=state.mode==='marks'?'Marks / 100':'Grade';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));$('courseRows').innerHTML=s.courses.map((c,ci)=>{const key=s.id+':'+c.code,d=state.drafts[key]||'',r=state.results[key];const entry=state.mode==='marks'?`<input class="mark-input" type="number" min="0" max="100" step="1" value="${esc(d)}" data-draft="${esc(key)}" aria-label="Marks for ${esc(c.name)}" placeholder="—">`:`<select class="grade-select" data-draft="${esc(key)}" aria-label="Grade for ${esc(c.name)}"><option value="">—</option>${Object.keys(gradePoints).map(g=>`<option value="${g}" ${d===g?'selected':''}>${g}</option>`).join('')}</select>`;return `<tr><td><div class="course-code">${esc(c.code)}</div><div class="course-name">${esc(c.name)}</div></td><td class="credits">${number(Number(c.credits),1).replace(/\.0$/,'')}</td><td>${entry}</td><td>${r?`<b style="color:${r.grade==='R'?'#ff8b9b':'#c4bdff'}">${r.grade}</b><span class="muted" style="font-size:9px"> · ${number(r.points,1)} pts</span>`:'<span class="muted">—</span>'}</td><td><div class="row-tools"><button class="mini-btn" data-edit="${ci}" title="Edit subject" aria-label="Edit ${esc(c.name)}">✎</button><button class="mini-btn" data-remove="${ci}" title="Remove subject" aria-label="Remove ${esc(c.name)}">×</button></div></td></tr>`}).join('');$('emptyCourses').classList.toggle('hidden',s.courses.length!==0);document.querySelectorAll('[data-draft]').forEach(el=>{el.oninput=()=>{state.drafts[el.dataset.draft]=el.value;save()};el.onchange=()=>{state.drafts[el.dataset.draft]=el.value;save()}});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editCourse(Number(b.dataset.edit)));document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeCourse(Number(b.dataset.remove)));$('activeSemSgpa').textContent=st.sgpa==null?'—':number(st.sgpa);$('activeSemPoints').textContent=st.max?`${number(st.secured)} / ${number(st.max)} points · ${number(st.credits,1)} credits checked`:'Marks are drafts until you press Check.'}
+    function renderWhatIf(){const t=totalStats(),target=Number($('targetCgpa').value||0),remaining=Math.max(0,170-t.credits),required=remaining?(target*170-t.cgpa*t.credits)/remaining:null;let msg='';if(!t.credits)msg='Add checked results to explore a target.';else if(!remaining)msg=`All 170 curriculum credits are recorded. Current CGPA: ${number(t.cgpa)}.`;else if(required>10)msg=`A ${number(target)} target is not reachable with the remaining ${number(remaining,1)} credits (required SGPA ${number(required)}).`;else if(required<=0)msg=`You have already reached this target. Future SGPA needed: 0.00.`;else msg=`You need an average future SGPA of ${number(required)} across ${number(remaining,1)} remaining credits.`;$('requiredSgpaResult').textContent=msg;const lossCredits=Math.max(0,Number($('lossCredits').value||0)),loss=lossCredits*2,after=t.max?Math.max(0,(t.secured-loss)/t.max*10):null;$('lossResult').innerHTML=`A → B across <strong>${number(lossCredits,1)} credits</strong> costs <strong>${number(loss)} secured points</strong>.${t.cgpa!=null?` Current overall CGPA ${number(t.cgpa)} would become approximately <strong>${number(after)}</strong> if those credits are already included.`:' Add and check grades to see the CGPA impact.'}`}
+    function renderAll(){renderHeader();renderDashboard();renderCalculator();renderWhatIf()}
+    function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(name+'View').classList.add('active');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='whatif')renderWhatIf();window.scrollTo({top:0,behavior:'smooth'});save()}
+    function gradeForMarks(marks,cutoff){if(marks>=cutoff)return'A';if(marks>=cutoff-10)return'B';if(marks>=cutoff-20)return'C';if(marks>=cutoff-30)return'D';return'R'}
+    function openCheck(){
+      const s=activeSem(), valid=s.courses.filter(c=>{const v=state.drafts[s.id+':'+c.code];return v!==undefined&&v!==''});
+      if(!valid.length){toast('Enter marks or grades before checking this semester.');return}
+      for(const c of valid){const v=state.drafts[s.id+':'+c.code];if(state.mode==='marks'&&(!Number.isFinite(Number(v))||Number(v)<0||Number(v)>100)){toast('Marks must be between 0 and 100.');return}}
+      const root=$('modalRoot');
+      const items=s.courses.map((c,ci)=>{
+        const key=s.id+':'+c.code,d=state.drafts[key];if(d===undefined||d==='')return'';
+        const crit=state.criteria[key]||75,result=state.mode==='marks'?gradeForMarks(Number(d),Number(crit)):d;
+        return `<div class="criteria-row" data-criteria-row="${ci}"><div><div class="criteria-name">${esc(c.name)}</div><div class="criteria-marks">${state.mode==='marks'?`${esc(d)} / 100 marks`:'Grade entered directly'}</div></div>${state.mode==='marks'?`<select class="criteria-select" data-criteria="${ci}" aria-label="Criteria for ${esc(c.name)}"><option value="75" ${Number(crit)===75?'selected':''}>75 cutoff</option><option value="80" ${Number(crit)===80?'selected':''}>80 cutoff</option><option value="85" ${Number(crit)===85?'selected':''}>85 cutoff</option><option value="custom" ${![75,80,85].includes(Number(crit))?'selected':''}>Custom</option></select>`:`<span class="criteria-select">${esc(d)}</span>`}<div class="criteria-result" id="preview${ci}">${result} · ${gradePoints[result]} pts/cr</div></div>`;
+      }).join('');
+      root.innerHTML=`<div class="modal-backdrop" id="checkBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="checkTitle"><div class="modal-head"><div><h2 id="checkTitle">Check · ${esc(s.name)} criteria</h2><p>Choose an A-grade cutoff for each subject. B, C and D are 10, 20 and 30 marks below that cutoff; lower marks are R (0 points).</p></div><button class="icon-btn" data-close aria-label="Close">×</button></div><div class="preset-row" style="margin-bottom:10px"><span class="muted" style="font-size:10px;align-self:center;margin-right:4px">Set all:</span><button data-preset="75">75</button><button data-preset="80">80</button><button data-preset="85">85</button></div><div class="criteria-list">${items}</div><div class="modal-foot"><button class="button" data-close>Cancel</button><button class="button primary" id="applyCheck">Apply &amp; calculate</button></div></section></div>`;
+      root.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);
+      $('checkBackdrop').onclick=e=>{if(e.target.id==='checkBackdrop')closeModal()};
+      function refreshPreview(ci,cut){const c=s.courses[ci],v=state.drafts[s.id+':'+c.code],g=gradeForMarks(Number(v),cut),p=$('preview'+ci);if(p)p.textContent=`${g} · ${gradePoints[g]} pts/cr`;const select=root.querySelector(`[data-criteria="${ci}"]`);if(select)select.dataset.actual=String(cut)}
+      root.querySelectorAll('[data-criteria]').forEach(sel=>{sel.onchange=()=>{
+        if(sel.value==='custom'){
+          const custom=prompt('Enter a custom A-grade cutoff from 1 to 100:',String(state.criteria[s.id+':'+s.courses[Number(sel.dataset.criteria)].code]||75));
+          if(custom===null){sel.value='75';delete sel.dataset.actual;delete sel.dataset.custom;refreshPreview(Number(sel.dataset.criteria),75);return}
+          const n=Number(custom);if(!Number.isFinite(n)||n<1||n>100){toast('Custom cutoff must be from 1 to 100.');sel.value='75';delete sel.dataset.actual;delete sel.dataset.custom;refreshPreview(Number(sel.dataset.criteria),75);return}
+          sel.dataset.custom=String(n);refreshPreview(Number(sel.dataset.criteria),n);
+        }else{delete sel.dataset.custom;refreshPreview(Number(sel.dataset.criteria),Number(sel.value))}
+      }});
+      root.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-criteria]').forEach(sel=>{sel.value=b.dataset.preset;delete sel.dataset.custom;sel.dataset.actual=b.dataset.preset;refreshPreview(Number(sel.dataset.criteria),Number(b.dataset.preset))})});
+      $('applyCheck').onclick=()=>{
+        const next={...state.results},criteria={...state.criteria};
+        s.courses.forEach((c,ci)=>{const key=s.id+':'+c.code,v=state.drafts[key];if(v===undefined||v==='')return;let g;
+          if(state.mode==='marks'){const sel=root.querySelector(`[data-criteria="${ci}"]`),cut=sel?(Number(sel.dataset.actual)||Number(sel.dataset.custom)||Number(sel.value)):75;criteria[key]=cut;g=gradeForMarks(Number(v),cut)}
+          else{g=String(v).toUpperCase();if(!Object.prototype.hasOwnProperty.call(gradePoints,g))return}
+          next[key]={grade:g,credits:Number(c.credits),points:Number(c.credits)*gradePoints[g]};
+        });
+        state.results=next;state.criteria=criteria;closeModal();save();renderAll();toast('Semester results calculated and saved.');
+      };
+    }
+    function closeModal(){$('modalRoot').innerHTML=''}
+    function openForm(title,fields,onSave){const root=$('modalRoot');root.innerHTML=`<div class="modal-backdrop" id="formBackdrop"><form class="modal small" id="genericForm"><div class="modal-head"><div><h2>${esc(title)}</h2></div><button type="button" class="icon-btn" data-close aria-label="Close">×</button></div><div class="form-grid">${fields.map(f=>`<div class="field ${f.wide?'wide':''}"><label for="field_${esc(f.id)}">${esc(f.label)}</label><input id="field_${esc(f.id)}" class="text-input" type="${f.type||'text'}" ${f.min!==undefined?`min="${f.min}"`:''} ${f.step?`step="${f.step}"`:''} ${f.maxlength?`maxlength="${f.maxlength}"`:''} value="${esc(f.value??'')}" ${f.required?'required':''}></div>`).join('')}</div><div class="modal-foot"><button class="button" type="button" data-close>Cancel</button><button class="button primary" type="submit">Save</button></div></form></div>`;root.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);$('formBackdrop').onclick=e=>{if(e.target.id==='formBackdrop')closeModal()};$('genericForm').onsubmit=e=>{e.preventDefault();const values={};fields.forEach(f=>values[f.id]=$(('field_'+f.id)).value);onSave(values)}}
+    function addSubject(){openForm('Add subject',[{id:'code',label:'COURSE CODE',required:true},{id:'name',label:'COURSE NAME',required:true,wide:true,maxlength:120},{id:'credits',label:'CREDITS',type:'number',min:'.1',step:'.1',required:true}],v=>{const credits=Number(v.credits);if(!v.name.trim()||!Number.isFinite(credits)||credits<=0){toast('Enter a course name and positive credits.');return}const s=activeSem(),code=v.code.trim()||'CUSTOM-'+Date.now();if(s.courses.some(c=>c.code===code)){toast('That course code already exists in this semester.');return}s.courses.push({code,name:v.name.trim(),credits});closeModal();save();renderAll()})}
+    function editCourse(ci){const c=activeSem().courses[ci];openForm('Edit subject',[{id:'code',label:'COURSE CODE',value:c.code,required:true},{id:'name',label:'COURSE NAME',value:c.name,required:true,wide:true,maxlength:120},{id:'credits',label:'CREDITS',type:'number',min:'.1',step:'.1',value:c.credits,required:true}],v=>{const credits=Number(v.credits),s=activeSem(),oldKey=s.id+':'+c.code,newCode=v.code.trim();if(!v.name.trim()||!Number.isFinite(credits)||credits<=0||!newCode){toast('Enter a course code, name, and positive credits.');return}if(newCode!==c.code&&s.courses.some((x,i)=>i!==ci&&x.code===newCode)){toast('That course code already exists.');return}const newKey=s.id+':'+newCode;if(newKey!==oldKey){['drafts','criteria','results'].forEach(k=>{if(state[k][oldKey]!==undefined){state[k][newKey]=state[k][oldKey];delete state[k][oldKey]}})}c.code=newCode;c.name=v.name.trim();c.credits=credits;if(state.results[newKey]){state.results[newKey].credits=credits;state.results[newKey].points=credits*gradePoints[state.results[newKey].grade]}closeModal();save();renderAll()})}
+    function removeCourse(ci){const s=activeSem(),c=s.courses[ci];if(!confirm(`Remove ${c.name}? Its saved result and draft will also be removed.`))return;const key=s.id+':'+c.code;s.courses.splice(ci,1);delete state.drafts[key];delete state.criteria[key];delete state.results[key];save();renderAll()}
+    function addSemester(){const num=state.semesters.length+1;openForm('Add semester',[{id:'name',label:'SEMESTER NAME',value:'Semester '+num,required:true}],v=>{if(!v.name.trim()){toast('Enter a semester name.');return}state.semesters.push({id:'extra-'+Date.now(),name:v.name.trim(),courses:[]});state.activeSemester=state.semesters.length-1;closeModal();save();renderAll()})}
+    function pastRecord(){openForm('Add quick past record',[{id:'label',label:'RECORD LABEL',value:'1st Year',required:true},{id:'points',label:'SECURED CREDIT POINTS',type:'number',min:'0',step:'.01',value:'356',required:true},{id:'credits',label:'CREDITS',type:'number',min:'.1',step:'.1',value:'44',required:true}],v=>{const points=Number(v.points),credits=Number(v.credits);if(!Number.isFinite(points)||!Number.isFinite(credits)||points<0||credits<=0||points>credits*10){toast('Points must be from 0 to credits × 10.');return}state.pastRecords.push({label:v.label.trim()||'Past record',points,credits,id:'past-'+Date.now()});closeModal();save();renderAll();toast(`Past record added · CGPA ${number(points/credits)}`)})}
+    function profileModal(){openForm('Profile',[{id:'name',label:'YOUR NAME',value:state.name,required:true,maxlength:60},{id:'batch',label:'BATCH / BRANCH',value:state.batch,required:true,maxlength:80}],v=>{state.name=v.name.trim();state.batch=v.batch.trim();closeModal();save();renderAll()})}
+    function qrPayload(){const t=totalStats();return `SRU R25|${(state.name||DEFAULT_NAME).slice(0,35)}|${t.cgpa==null?'No CGPA':number(t.cgpa)}|${number(t.credits,1)} credits|${state.batch||DEFAULT_BATCH}`}
+    // QR Version 5-L byte mode, generated locally without network requests or libraries.
+    function qrCode(text){const bytes=Array.from(new TextEncoder().encode(text)).slice(0,106),data=[];function bits(v,n){for(let i=n-1;i>=0;i--)data.push((v>>>i)&1)}bits(4,4);bits(bytes.length,8);bytes.forEach(b=>bits(b,8));while(data.length%8)data.push(0);const cw=[];for(let i=0;i<data.length;i+=8){let v=0;for(let j=0;j<8;j++)v=(v<<1)|(data[i+j]||0);cw.push(v)}for(let pad=0;cw.length<108;pad++)cw.push(pad%2?0x11:0xec);
+      const exp=new Array(512),log=new Array(256);let x=1;for(let i=0;i<255;i++){exp[i]=x;log[x]=i;x<<=1;if(x&256)x^=0x11d}for(let i=255;i<512;i++)exp[i]=exp[i-255];function mul(a,b){return(!a||!b)?0:exp[log[a]+log[b]]}let gen=[1];for(let i=0;i<26;i++){const n=new Array(gen.length+1).fill(0);gen.forEach((v,j)=>{n[j]^=v;n[j+1]^=mul(v,exp[i])});gen=n}const rem=new Array(26).fill(0);cw.forEach(v=>{const factor=v^rem[0];rem.shift();rem.push(0);for(let i=0;i<26;i++)rem[i]^=mul(gen[i+1],factor)});const stream=cw.concat(rem),size=37,m=Array.from({length:size},()=>Array(size).fill(null));function finder(r,c){for(let y=-1;y<=7;y++)for(let z=-1;z<=7;z++){const rr=r+y,cc=c+z;if(rr<0||cc<0||rr>=size||cc>=size)continue;m[rr][cc]=(y>=0&&y<=6&&z>=0&&z<=6&&(y===0||y===6||z===0||z===6||(y>=2&&y<=4&&z>=2&&z<=4)))?1:0}}finder(0,0);finder(0,size-7);finder(size-7,0);for(let i=8;i<size-8;i++){if(m[6][i]===null)m[6][i]=i%2===0?1:0;if(m[i][6]===null)m[i][6]=i%2===0?1:0}for(const r of [6,30])for(const c of [6,30])if(m[r][c]===null)for(let y=-2;y<=2;y++)for(let z=-2;z<=2;z++)m[r+y][c+z]=(Math.max(Math.abs(y),Math.abs(z))!==1)?1:0;
+      for(let i=0;i<9;i++){if(i!==6){m[8][i]=0;m[i][8]=0}}for(let i=0;i<8;i++){m[8][size-1-i]=0;m[size-1-i][8]=0}m[size-8][8]=1;let bit=0,up=true;for(let right=size-1;right>=1;right-=2){if(right===6)right--;for(let vert=0;vert<size;vert++){const r=up?size-1-vert:vert;for(let j=0;j<2;j++){const c=right-j;if(m[r][c]===null){let value=bit<stream.length*8?((stream[Math.floor(bit/8)]>>(7-bit%8))&1):0;if((r+c)%2===0)value^=1;m[r][c]=value;bit++}}}up=!up}
+      const format=(mask)=>{const level=1,fmt=(level<<3)|mask;let remBits=fmt<<10;for(let i=14;i>=10;i--)if((remBits>>>i)&1)remBits^=0x537<<(i-10);return((fmt<<10)|remBits)^0x5412};
+      const f=format(0);
+      for(let i=0;i<15;i++){
+        const v=(f>>i)&1;let r,c;
+        if(i<6){r=i;c=8}else if(i<8){r=i+1;c=8}else if(i===8){r=8;c=7}else{r=8;c=14-i}
+        m[r][c]=v;
+        if(i<8){r=8;c=size-i-1}else{r=size-15+i;c=8}
+        m[r][c]=v;
+      }
+      m[size-8][8]=1;return m}
+    function drawQr(canvas,payload){if(!canvas)return;const ctx=canvas.getContext('2d'),matrix=qrCode(payload),n=matrix.length,scale=Math.floor(Math.min(canvas.width,canvas.height)/(n+8)),offset=Math.floor((canvas.width-n*scale)/2);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#111322';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(matrix[r][c])ctx.fillRect(offset+c*scale,offset+r*scale,scale,scale)}
+    function openQrModal(){const root=$('modalRoot'),payload=qrPayload();root.innerHTML=`<div class="modal-backdrop" id="qrBackdrop"><section class="modal small" role="dialog" aria-modal="true"><div class="modal-head"><div><h2>Friends &amp; QR Sync</h2><p>Offline QR summary for ${esc(state.name)}. Your data remains on this device.</p></div><button class="icon-btn" data-close aria-label="Close">×</button></div><div style="display:grid;place-items:center;padding:8px"><canvas id="qrLarge" width="370" height="370" style="width:min(72vw,300px);height:min(72vw,300px);background:#fff;border-radius:12px;padding:8px"></canvas></div><div class="notice" style="margin:12px 0 0">${esc(payload)}</div><div class="modal-foot"><button class="button" id="copyQrText">Copy summary</button><button class="button primary" id="shareQr">Share</button></div></section></div>`;drawQr($('qrLarge'),payload);root.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);$('qrBackdrop').onclick=e=>{if(e.target.id==='qrBackdrop')closeModal()};$('copyQrText').onclick=async()=>{try{await navigator.clipboard.writeText(payload);toast('Summary copied.')}catch(e){toast('Copy not available; select the summary text instead.')}};$('shareQr').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'SRU R25 GPA card',text:payload});else{await navigator.clipboard.writeText(payload);toast('Summary copied.')}}catch(e){if(e.name!=='AbortError')toast('Sharing is not available in this browser.')}}}
+    function shareWhatsApp(){const t=totalStats(),text=`${state.name} · ${state.batch}\nSR University R25 GPA Tracker\nOverall CGPA: ${t.cgpa==null?'—':number(t.cgpa)}\nCredit points: ${number(t.secured)} / ${number(t.max)}\nCredits recorded: ${number(t.credits,1)} / 170`;window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')}
+    function loadSample(){state=defaultState();state.onboarded=true;state.pastRecords=[{id:'sample-1',label:'1st Year',points:356,credits:44}];save();$('onboarding').classList.add('hidden');renderAll();toast('Sample record loaded · CGPA 8.09')}
+    $('setupForm').onsubmit=e=>{e.preventDefault();state.name=$('setupName').value.trim()||DEFAULT_NAME;state.batch=$('setupBatch').value.trim()||DEFAULT_BATCH;state.onboarded=true;save();$('onboarding').classList.add('hidden');renderAll()};
+    $('sampleSetup').onclick=loadSample;document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showView(b.dataset.tab));$('profileButton').onclick=profileModal;$('qrButton').onclick=openQrModal;$('openQr').onclick=openQrModal;$('whatsappButton').onclick=shareWhatsApp;$('quickPastButton').onclick=pastRecord;$('checkButton').onclick=openCheck;$('addSubjectButton').onclick=addSubject;$('addSemesterButton').onclick=addSemester;$('printHeaderButton').onclick=printGradeMemo;$('printCalculatorButton').onclick=printGradeMemo;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save();renderCalculator()});$('targetCgpa').oninput=renderWhatIf;$('lossCredits').oninput=renderWhatIf;
+    if(!state.onboarded)$('onboarding').classList.remove('hidden');renderAll();updateVisitorCounter();
+  })();
+  </script>
+</body>
+</html>
